@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GHS Adhnian</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',sans-serif;color:#222;}
+  /* NAV */
+  nav{background:#1a3a6b;position:sticky;top:0;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,.4);}
+  .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;}
+  .logo-area{display:flex;align-items:center;gap:12px;}
+  .logo-circle{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#1a3a6b;font-size:18px;border:3px solid #f5a623;}
+  .school-title{color:#fff;font-size:1.2rem;font-weight:700;line-height:1.2;}
+  .school-title span{font-size:.78rem;color:#f5a623;display:block;font-weight:400;}
+  nav ul{list-style:none;display:flex;gap:4px;flex-wrap:wrap;}
+  nav ul li a{color:#dde;text-decoration:none;padding:8px 13px;border-radius:5px;font-size:.88rem;transition:.2s;}
+  nav ul li a:hover,nav ul li a.active{background:#f5a623;color:#1a3a6b;font-weight:700;}
+  /* PAGES */
+  .page{display:none;min-height:100vh;}
+  .page.active{display:block;}
+  /* HERO */
+  #home{background:linear-gradient(135deg,#1a3a6b 0%,#2d6a9f 60%,#1a3a6b 100%);color:#fff;text-align:center;padding:80px 20px 60px;}
+  .hero-logo{width:110px;height:110px;border-radius:50%;background:#fff;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:#1a3a6b;border:5px solid #f5a623;box-shadow:0 4px 20px rgba(0,0,0,.3);}
+  #home h1{font-size:2.6rem;letter-spacing:1px;text-shadow:0 2px 6px rgba(0,0,0,.4);}
+  #home h2{font-size:1.15rem;color:#f5a623;margin:8px 0 18px;letter-spacing:2px;text-transform:uppercase;}
+  #home p.tagline{font-size:1.05rem;color:#cde;max-width:580px;margin:0 auto 32px;}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{padding:11px 28px;border-radius:6px;font-size:.95rem;font-weight:700;cursor:pointer;border:none;text-decoration:none;transition:.2s;}
+  .btn-primary{background:#f5a623;color:#1a3a6b;}
+  .btn-primary:hover{background:#e09410;}
+  .btn-outline{background:transparent;color:#fff;border:2px solid #fff;}
+  .btn-outline:hover{background:#fff;color:#1a3a6b;}
+  /* STATS */
+  .stats{background:#f5a623;display:flex;justify-content:center;gap:0;flex-wrap:wrap;}
+  .stat{padding:18px 40px;text-align:center;border-right:1px solid rgba(255,255,255,.4);}
+  .stat:last-child{border:none;}
+  .stat strong{display:block;font-size:1.6rem;color:#1a3a6b;}
+  .stat span{font-size:.82rem;color:#333;}
+  /* NOTICE */
+  .notice-bar{background:#1a3a6b;color:#fff;padding:10px 20px;display:flex;align-items:center;gap:12px;overflow:hidden;}
+  .notice-label{background:#f5a623;color:#1a3a6b;font-weight:700;padding:3px 10px;border-radius:3px;white-space:nowrap;font-size:.82rem;}
+  .notice-text{font-size:.88rem;white-space:nowrap;animation:scroll 22s linear infinite;}
+  @keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+  /* SECTIONS */
+  section{padding:55px 20px;}
+  .container{max-width:1050px;margin:auto;}
+  .section-title{text-align:center;margin-bottom:36px;}
+  .section-title h2{font-size:1.9rem;color:#1a3a6b;position:relative;display:inline-block;}
+  .section-title h2::after{content:'';display:block;height:4px;background:#f5a623;border-radius:2px;margin:6px auto 0;width:60%;}
+  .section-title p{color:#666;margin-top:10px;}
+  /* ADMISSION FORM */
+  #admissions{background:#f0f4fb;}
+  .form-card{background:#fff;border-radius:12px;padding:36px;max-width:740px;margin:auto;box-shadow:0 4px 20px rgba(0,0,0,.1);}
+  .form-header{background:#1a3a6b;color:#fff;padding:18px 24px;border-radius:8px;margin-bottom:28px;text-align:center;}
+  .form-header h3{font-size:1.25rem;}
+  .form-header p{font-size:.82rem;color:#f5a623;margin-top:4px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .form-group{display:flex;flex-direction:column;gap:6px;}
+  .form-group.full{grid-column:1/-1;}
+  .form-group label{font-size:.85rem;font-weight:600;color:#1a3a6b;}
+  .form-group input,.form-group select,.form-group textarea{padding:9px 12px;border:1.5px solid #c5d3e8;border-radius:6px;font-size:.92rem;transition:.2s;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#1a3a6b;}
+  .caste-group label.main-label{font-size:.85rem;font-weight:600;color:#1a3a6b;display:block;margin-bottom:8px;}
+  .caste-options{display:flex;flex-wrap:wrap;gap:12px;}
+  .caste-options label{display:flex;align-items:center;gap:6px;font-size:.88rem;cursor:pointer;background:#f0f4fb;padding:6px 14px;border-radius:20px;border:1.5px solid #c5d3e8;}
+  .caste-options input[type=radio]{accent-color:#1a3a6b;}
+  .submit-btn{width:100%;padding:13px;background:#1a3a6b;color:#fff;font-size:1rem;font-weight:700;border:none;border-radius:7px;cursor:pointer;margin-top:10px;transition:.2s;letter-spacing:.5px;}
+  .submit-btn:hover{background:#f5a623;color:#1a3a6b;}
+  .success-msg{display:none;background:#d4edda;color:#155724;padding:14px;border-radius:7px;text-align:center;margin-top:14px;font-weight:600;}
+  /* SYLLABUS */
+  #syllabus{background:#fff;}
+  .syllabus-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;}
+  .syl-card{background:#f0f4fb;border-radius:10px;padding:22px 18px;text-align:center;border-top:4px solid #1a3a6b;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+  .syl-card:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(0,0,0,.13);}
+  .syl-card .class-num{font-size:2rem;font-weight:900;color:#1a3a6b;}
+  .syl-card p{font-size:.82rem;color:#555;margin:6px 0 14px;}
+  .syl-card a{display:inline-block;padding:7px 18px;background:#1a3a6b;color:#fff;border-radius:5px;font-size:.82rem;text-decoration:none;font-weight:600;}
+  .syl-card a:hover{background:#f5a623;color:#1a3a6b;}
+  /* TIMETABLE */
+  #timetable{background:#f0f4fb;}
+  .tt-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;justify-content:center;}
+  .tt-tab{padding:8px 20px;border-radius:20px;border:2px solid #1a3a6b;background:#fff;color:#1a3a6b;font-weight:600;cursor:pointer;font-size:.88rem;transition:.2s;}
+  .tt-tab.active,.tt-tab:hover{background:#1a3a6b;color:#fff;}
+  .tt-content{display:none;}
+  .tt-content.active{display:block;}
+  .tt-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+  .tt-table th{background:#1a3a6b;color:#fff;padding:11px 14px;font-size:.85rem;text-align:center;}
+  .tt-table td{padding:10px 14px;text-align:center;font-size:.83rem;border-bottom:1px solid #e0e8f4;}
+  .tt-table tr:nth-child(even) td{background:#f7faff;}
+  .tt-table tr:hover td{background:#e6f0fb;}
+  /* ABOUT */
+  #about{background:#fff;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;}
+  .about-img{background:linear-gradient(135deg,#1a3a6b,#2d6a9f);border-radius:14px;height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:5rem;gap:10px;}
+  .about-img span{font-size:1rem;color:#f5a623;font-weight:700;letter-spacing:1px;}
+  .about-text h3{color:#1a3a6b;font-size:1.5rem;margin-bottom:14px;}
+  .about-text p{color:#555;line-height:1.75;margin-bottom:12px;font-size:.93rem;}
+  .info-list{list-style:none;margin-top:14px;}
+  .info-list li{padding:6px 0;font-size:.88rem;color:#444;display:flex;gap:8px;}
+  .info-list li::before{content:'✔';color:#f5a623;font-weight:700;}
+  /* CONTACT */
+  #contact{background:#f0f4fb;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  .contact-card{background:#fff;border-radius:10px;padding:28px;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+  .contact-card h4{color:#1a3a6b;font-size:1.1rem;margin-bottom:16px;border-bottom:3px solid #f5a623;padding-bottom:8px;}
+  .contact-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+  .c-icon{width:36px;height:36px;border-radius:50%;background:#1a3a6b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+  .c-info strong{display:block;font-size:.82rem;color:#888;}
+  .c-info span{font-size:.92rem;color:#222;}
+  /* FOOTER */
+  footer{background:#1a3a6b;color:#cde;padding:36px 20px 16px;}
+  .footer-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:24px;}
+  footer h4{color:#f5a623;margin-bottom:12px;font-size:1rem;}
+  footer p,footer a{font-size:.85rem;line-height:1.8;color:#bcd;text-decoration:none;}
+  footer a:hover{color:#f5a623;}
+  footer ul{list-style:none;}
+  footer ul li a{display:block;}
+  .footer-bottom{text-align:center;border-top:1px solid #2d5a9b;padding-top:14px;font-size:.8rem;color:#89a;}
+  /* RESPONSIVE */
+  @media(max-width:700px){
+    .form-grid{grid-template-columns:1fr;}
+    .about-grid,.contact-grid,.footer-grid{grid-template-columns:1fr;}
+    #home h1{font-size:1.7rem;}
+    .stat{padding:14px 20px;}
+    .nav-inner{flex-direction:column;gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo-area">
+      <div class="logo-circle">GHS</div>
+      <div class="school-title">GHS Adhnian
+        <span>Govt. High School, Adhnian</span>
+      </div>
+    </div>
+    <ul>
+      <li><a href="#" class="active" onclick="showPage('home',this)">🏠 Home</a></li>
+      <li><a href="#" onclick="showPage('admissions',this)">📋 Admissions</a></li>
+      <li><a href="#" onclick="showPage('syllabus',this)">📚 Syllabus</a></li>
+      <li><a href="#" onclick="showPage('timetable',this)">🕐 Time Table</a></li>
+      <li><a href="#" onclick="showPage('about',this)">🏫 About</a></li>
+      <li><a href="#" onclick="showPage('contact',this)">📞 Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="home" class="page active">
+  <div style="background:linear-gradient(135deg,#1a3a6b 0%,#2d6a9f 60%,#1a3a6b 100%);color:#fff;text-align:center;padding:80px 20px 60px;">
+    <div class="hero-logo">🏫</div>
+    <h1>GHS Adhnian</h1>
+    <h2>Govt. High School, Adhnian</h2>
+    <p class="tagline">Nurturing minds, Building futures — Quality education for every child in our community since decades.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn btn-primary" onclick="showPage('admissions',null)">Apply for Admission 2026–27</a>
+      <a href="#" class="btn btn-outline" onclick="showPage('about',null)">Learn More</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>500+</strong><span>Students Enrolled</span></div>
+    <div class="stat"><strong>25+</strong><span>Qualified Teachers</span></div>
+    <div class="stat"><strong>6–10</strong><span>Classes Offered</span></div>
+    <div class="stat"><strong>100%</strong><span>Board Results</span></div>
+  </div>
+  <div class="notice-bar">
+    <span class="notice-label">📢 NOTICE</span>
+    <span class="notice-text">Admission Open for Session 2026–27 | Last date to submit form: 31 March 2026 | New session begins: 1 April 2026 | PSEB Board Exams schedule released — check Syllabus section</span>
+  </div>
+
+  <!-- Quick links on home -->
+  <section style="background:#fff;">
+    <div class="container">
+      <div class="section-title"><h2>Quick Links</h2><p>Navigate to important sections</p></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;">
+        <div onclick="showPage('admissions',null)" style="background:#f0f4fb;border-radius:10px;padding:28px;text-align:center;cursor:pointer;border-top:4px solid #1a3a6b;transition:.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2.5rem;">📋</div>
+          <h3 style="color:#1a3a6b;margin:10px 0 6px;">Admissions</h3>
+          <p style="font-size:.82rem;color:#666;">Apply for 2026–27 session</p>
+        </div>
+        <div onclick="showPage('syllabus',null)" style="background:#f0f4fb;border-radius:10px;padding:28px;text-align:center;cursor:pointer;border-top:4px solid #f5a623;transition:.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2.5rem;">📚</div>
+          <h3 style="color:#1a3a6b;margin:10px 0 6px;">Syllabus</h3>
+          <p style="font-size:.82rem;color:#666;">PSEB class-wise syllabus</p>
+        </div>
+        <div onclick="showPage('timetable',null)" style="background:#f0f4fb;border-radius:10px;padding:28px;text-align:center;cursor:pointer;border-top:4px solid #2d9a4f;transition:.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2.5rem;">🕐</div>
+          <h3 style="color:#1a3a6b;margin:10px 0 6px;">Time Table</h3>
+          <p style="font-size:.82rem;color:#666;">Class schedule & periods</p>
+        </div>
+        <div onclick="showPage('contact',null)" style="background:#f0f4fb;border-radius:10px;padding:28px;text-align:center;cursor:pointer;border-top:4px solid #e03a3a;transition:.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div style="font-size:2.5rem;">📞</div>
+          <h3 style="color:#1a3a6b;margin:10px 0 6px;">Contact</h3>
+          <p style="font-size:.82rem;color:#666;">Get in touch with us</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ADMISSIONS PAGE ===== -->
+<div id="admissions" class="page">
+  <section id="admissions-sec" style="background:#f0f4fb;">
+    <div class="container">
+      <div class="section-title">
+        <h2>Admission Form 2026–27</h2>
+        <p>Fill in the details below to apply for admission at GHS Adhnian</p>
+      </div>
+      <div class="form-card">
+        <div class="form-header">
+          <h3>🏫 GHS Adhnian — New Admission Form</h3>
+          <p>Session 2026–27 | Govt. High School, Adhnian</p>
+        </div>
+        <div class="form-grid">
+          <!-- Student Name -->
+          <div class="form-group">
+            <label>Student's Full Name *</label>
+            <input type="text" id="f_name" placeholder="Enter full name"/>
+          </div>
+          <!-- DOB -->
+          <div class="form-group">
+            <label>Date of Birth *</label>
+            <input type="date" id="f_dob"/>
+          </div>
+          <!-- Father -->
+          <div class="form-group">
+            <label>Father's Name *</label>
+            <input type="text" id="f_father" placeholder="Father's full name"/>
+          </div>
+          <!-- Mother -->
+          <div class="form-group">
+            <label>Mother's Name</label>
+            <input type="text" id="f_mother" placeholder="Mother's full name"/>
+          </div>
+          <!-- Aadhaar -->
+          <div class="form-group">
+            <label>Aadhaar Number *</label>
+            <input type="text" id="f_aadhar" placeholder="12-digit Aadhaar no." maxlength="12"/>
+          </div>
+          <!-- Account No -->
+          <div class="form-group">
+            <label>Bank Account Number</label>
+            <input type="text" id="f_account" placeholder="Account number"/>
+          </div>
+          <!-- Class -->
+          <div class="form-group">
+            <label>Class Applying For *</label>
+            <select id="f_class">
+              <option value="">-- Select Class --</option>
+              <option>Class 6</option>
+              <option>Class 7</option>
+              <option>Class 8</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+            </select>
+          </div>
+          <!-- Gender -->
+          <div class="form-group">
+            <label>Gender *</label>
+            <select id="f_gender">
+              <option value="">-- Select --</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <!-- Contact -->
+          <div class="form-group">
+            <label>Contact Number *</label>
+            <input type="tel" id="f_phone" placeholder="10-digit mobile number" maxlength="10"/>
+          </div>
+          <!-- Previous School -->
+          <div class="form-group">
+            <label>Previous School Name</label>
+            <input type="text" id="f_prev" placeholder="Previous school (if any)"/>
+          </div>
+          <!-- Caste -->
+          <div class="form-group full caste-group">
+            <label class="main-label">Caste Category *</label>
+            <div class="caste-options">
+              <label><input type="radio" name="caste" value="General"> General</label>
+              <label><input type="radio" name="caste" value="SC"> SC</label>
+              <label><input type="radio" name="caste" value="ST"> ST</label>
+              <label><input type="radio" name="caste" value="OBC"> OBC</label>
+              <label><input type="radio" name="caste" value="BC"> BC</label>
+              <label><input type="radio" name="caste" value="EWS"> EWS</label>
+            </div>
+          </div>
+          <!-- Address -->
+          <div class="form-group full">
+            <label>Residential Address *</label>
+            <textarea id="f_address" rows="3" placeholder="Village, PO, District, State, PIN Code"></textarea>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">✅ Submit Admission Form</button>
+        <div class="success-msg" id="successMsg">🎉 Your admission form has been submitted successfully! We will contact you soon.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SYLLABUS PAGE ===== -->
+<div id="syllabus" class="page">
+  <section style="background:#fff;">
+    <div class="container">
+      <div class="section-title">
+        <h2>Syllabus 2025–26</h2>
+        <p>PSEB approved syllabus — download class-wise from official PSEB website</p>
+      </div>
+      <div class="syllabus-grid">
+        <div class="syl-card">
+          <div class="class-num">6th</div>
+          <p>All subjects syllabus as per PSEB curriculum</p>
+          <a href="https://www.pseb.ac.in/page/SyllabusBooks" target="_blank">📥 Download</a>
+        </div>
+        <div class="syl-card">
+          <div class="class-num">7th</div>
+          <p>All subjects syllabus as per PSEB curriculum</p>
+          <a href="https://www.pseb.ac.in/page/SyllabusBooks" target="_blank">📥 Download</a>
+        </div>
+        <div class="syl-card">
+          <div class="class-num">8th</div>
+          <p>All subjects syllabus as per PSEB curriculum</p>
+          <a href="https://www.pseb.ac.in/page/SyllabusBooks" target="_blank">📥 Download</a>
+        </div>
+        <div class="syl-card">
+          <div class="class-num">9th</div>
+          <p>All subjects syllabus as per PSEB curriculum</p>
+          <a href="https://www.pseb.ac.in/page/SyllabusBooks" target="_blank">📥 Download</a>
+        </div>
+        <div class="syl-card">
+          <div class="class-num">10th</div>
+          <p>All subjects syllabus as per PSEB curriculum</p>
+          <a href="https://www.pseb.ac.in/page/SyllabusBooks" target="_blank">📥 Download</a>
+        </div>
+        <div class="syl-card" style="border-top-color:#f5a623;">
+          <div class="class-num" style="color:#f5a623;">PSEB</div>
+          <p>Visit official PSEB website for all resources</p>
+          <a href="https://www.pseb.ac.in" target="_blank" style="background:#f5a623;color:#1a3a6b;">🌐 PSEB.ac.in</a>
+        </div>
+      </div>
+      <div style="background:#e8f0fb;border-left:4px solid #1a3a6b;padding:16px 20px;border-radius:6px;margin-top:30px;font-size:.9rem;color:#333;">
+        📌 <strong>Note:</strong> All syllabus links redirect to the official <strong>Punjab School Education Board (PSEB)</strong> website — <a href="https://www.pseb.ac.in" target="_blank" style="color:#1a3a6b;font-weight:700;">www.pseb.ac.in</a>. Students are advised to download and refer to the latest updated syllabus.
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== TIMETABLE PAGE ===== -->
+<div id="timetable" class="page">
+  <section style="background:#f0f4fb;">
+    <div class="container">
+      <div class="section-title">
+        <h2>School Time Table</h2>
+        <p>Weekly class schedule for session 2025–26</p>
+      </div>
+      <div class="tt-tabs">
+        <button class="tt-tab active" onclick="showTT('tt6',this)">Class 6</button>
+        <button class="tt-tab" onclick="showTT('tt7',this)">Class 7</button>
+        <button class="tt-tab" onclick="showTT('tt8',this)">Class 8</button>
+        <button class="tt-tab" onclick="showTT('tt9',this)">Class 9</button>
+        <button class="tt-tab" onclick="showTT('tt10',this)">Class 10</button>
+      </div>
+
+      <!-- Class 6 -->
+      <div id="tt6" class="tt-content active">
+        <table class="tt-table">
+          <tr><th>Period / Day</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr>
+          <tr><td><strong>8:00–8:45</strong><br><small>1st Period</small></td><td>Punjabi</td><td>English</td><td>Maths</td><td>Hindi</td><td>Science</td><td>S.Studies</td></tr>
+          <tr><td><strong>8:45–9:30</strong><br><small>2nd Period</small></td><td>English</td><td>Maths</td><td>Hindi</td><td>Science</td><td>Punjabi</td><td>Maths</td></tr>
+          <tr><td><strong>9:30–10:15</strong><br><small>3rd Period</small></td><td>Maths</td><td>Science</td><td>S.Studies</td><td>Punjabi</td><td>English</td><td>Hindi</td></tr>
+          <tr><td colspan="7" style="background:#f5a623;color:#1a3a6b;font-weight:700;text-align:center;padding:8px;">☕ Recess — 10:15 to 10:30</td></tr>
+          <tr><td><strong>10:30–11:15</strong><br><small>4th Period</small></td><td>Science</td><td>S.Studies</td><td>Punjabi</td><td>English</td><td>Maths</td><td>Computer</td></tr>
+          <tr><td><strong>11:15–12:00</strong><br><small>5th Period</small></td><td>S.Studies</td><td>Punjabi</td><td>English</td><td>Maths</td><td>Hindi</td><td>Art</td></tr>
+          <tr><td><strong>12:00–12:45</strong><br><small>6th Period</small></td><td>Computer</td><td>Art</td><td>Computer</td><td>S.Studies</td><td>Computer</td><td>PT</td></tr>
+          <tr><td colspan="7" style="background:#1a3a6b;color:#fff;font-weight:700;text-align:center;padding:8px;">🏁 School Ends — 12:45 PM</td></tr>
+        </table>
+      </div>
+
+      <!-- Class 7 -->
+      <div id="tt7" class="tt-content">
+        <table class="tt-table">
+          <tr><th>Period / Day</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr>
+          <tr><td><strong>8:00–8:45</strong></td><td>English</td><td>Punjabi</td><td>Science</td><td>Maths</td><td>S.Studies</td><td>Hindi</td></tr>
+          <tr><td><strong>8:45–9:30</strong></td><td>Maths</td><td>Hindi</td><td>Punjabi</td><td>English</td><td>Maths</td><td>Science</td></tr>
+          <tr><td><strong>9:30–10:15</strong></td><td>Hindi</td><td>Maths</td><td>English</td><td>Punjabi</td><td>Punjabi</td><td>Maths</td></tr>
+          <tr><td colspan="7" style="background:#f5a623;color:#1a3a6b;font-weight:700;text-align:center;padding:8px;">☕ Recess — 10:15 to 10:30</td></tr>
+          <tr><td><strong>10:30–11:15</strong></td><td>Science</td><td>English</td><td>Maths</td><td>S.Studies</td><td>Hindi</td><td>Computer</td></tr>
+          <tr><td><strong>11:15–12:00</strong></td><td>S.Studies</td><td>Science</td><td>Hindi</td><td>Science</td><td>English</td><td>Art</td></tr>
+          <tr><td><strong>12:00–12:45</strong></td><td>Computer</td><td>S.Studies</td><td>Art</td><td>Computer</td><td>Computer</td><td>PT</td></tr>
+          <tr><td colspan="7" style="background:#1a3a6b;color:#fff;font-weight:700;text-align:center;padding:8px;">🏁 School Ends — 12:45 PM</td></tr>
+        </table>
+      </div>
+
+      <!-- Class 8 -->
+      <div id="tt8" class="tt-content">
+        <table class="tt-table">
+          <tr><th>Period / Day</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr>
+          <tr><td><strong>8:00–8:45</strong></td><td>Maths</td><td>Science</td><td>Hindi</td><td>English</td><td>Punjabi</td><td>S.Studies</td></tr>
+          <tr><td><strong>8:45–9:30</strong></td><td>English</td><td>Hindi</td><td>Maths</td><td>Punjabi</td><td>Science</td><td>Hindi</td></tr>
+          <tr><td><strong>9:30–10:15</strong></td><td>Science</td><td>Punjabi</td><td>S.Studies</td><td>Maths</td><td>English</td><td>Maths</td></tr>
+          <tr><td colspan="7" style="background:#f5a623;color:#1a3a6b;font-weight:700;text-align:center;padding:8px;">☕ Recess — 10:15 to 10:30</td></tr>
+          <tr><td><strong>10:30–11:15</strong></td><td>Punjabi</td><td>Maths</td><td>English</td><td>Hindi</td><td>Maths</td><td>Computer</td></tr>
+          <tr><td><strong>11:15–12:00</strong></td><td>Hindi</td><td>English</td><td>Punjabi</td><td>Science</td><td>S.Studies</td><td>Art</td></tr>
+          <tr><td><strong>12:00–12:45</strong></td><td>S.Studies</td><td>Computer</td><td>Computer</td><td>S.Studies</td><td>Computer</td><td>PT</td></tr>
+          <tr><td colspan="7" style="background:#1a3a6b;color:#fff;font-weight:700;text-align:center;padding:8px;">🏁 School Ends — 12:45 PM</td></tr>
+        </table>
+      </div>
+
+      <!-- Class 9 -->
+      <div id="tt9" class="tt-content">
+        <table class="tt-table">
+          <tr><th>Period / Day</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr>
+          <tr><td><strong>8:00–8:45</strong></td><td>Maths</td><td>English</td><td>Punjabi</td><td>Science</td><td>S.Studies</td><td>Hindi</td></tr>
+          <tr><td><strong>8:45–9:30</strong></td><td>English</td><td>Punjabi</td><td>Science</td><td>Maths</td><td>Hindi</td><td>Maths</td></tr>
+          <tr><td><strong>9:30–10:15</strong></td><td>Punjabi</td><td>Maths</td><td>Hindi</td><td>English</td><td>Maths</td><td>Science</td></tr>
+          <tr><td colspan="7" style="background:#f5a623;color:#1a3a6b;font-weight:700;text-align:center;padding:8px;">☕ Recess — 10:15 to 10:30</td></tr>
+          <tr><td><strong>10:30–11:15</strong></td><td>Science</td><td>S.Studies</td><td>Maths</td><td>Hindi</td><td>Punjabi</td><td>Computer</td></tr>
+          <tr><td><strong>11:15–12:00</strong></td><td>Hindi</td><td>Science</td><td>English</td><td>Punjabi</td><td>English</td><td>S.Studies</td></tr>
+          <tr><td><strong>12:00–12:45</strong></td><td>S.Studies</td><td>Hindi</td><td>S.Studies</td><td>Computer</td><td>Computer</td><td>PT</td></tr>
+          <tr><td colspan="7" style="background:#1a3a6b;color:#fff;font-weight:700;text-align:center;padding:8px;">🏁 School Ends — 12:45 PM</td></tr>
+        </table>
+      </div>
+
+      <!-- Class 10 -->
+      <div id="tt10" class="tt-content">
+        <table class="tt-table">
+          <tr><th>Period / Day</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr>
+          <tr><td><strong>8:00–8:45</strong></td><td>Maths</td><td>Science</td><td>English</td><td>Punjabi</td><td>Hindi</td><td>S.Studies</td></tr>
+          <tr><td><strong>8:45–9:30</strong></td><td>Science</td><td>Maths</td><td>Punjabi</td><td>English</td><td>Maths</td><td>Maths</td></tr>
+          <tr><td><strong>9:30–10:15</strong></td><td>English</td><td>Hindi</td><td>Maths</td><td>Science</td><td>Punjabi</td><td>Science</td></tr>
+          <tr><td colspan="7" style="background:#f5a623;color:#1a3a6b;font-weight:700;text-align:center;padding:8px;">☕ Recess — 10:15 to 10:30</td></tr>
+          <tr><td><strong>10:30–11:15</strong></td><td>Punjabi</td><td>English</td><td>Science</td><td>Maths</td><td>Science</td><td>Computer</td></tr>
+          <tr><td><strong>11:15–12:00</strong></td><td>Hindi</td><td>Punjabi</td><td>S.Studies</td><td>Hindi</td><td>English</td><td>Hindi</td></tr>
+          <tr><td><strong>12:00–12:45</strong></td><td>S.Studies</td><td>S.Studies</td><td>Hindi</td><td>S.Studies</td><td>Computer</td><td>PT</td></tr>
+          <tr><td colspan="7" style="background:#1a3a6b;color:#fff;font-weight:700;text-align:center;padding:8px;">🏁 School Ends — 12:45 PM</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ABOUT PAGE ===== -->
+<div id="about" class="page">
+  <section style="background:#fff;">
+    <div class="container">
+      <div class="section-title"><h2>About Our School</h2><p>A legacy of learning and excellence</p></div>
+      <div class="about-grid">
+        <div class="about-img">🏫<span>GHS ADHNIAN</span></div>
+        <div class="about-text">
+          <h3>Government High School, Adhnian</h3>
+          <p>GHS Adhnian is a government-run high school affiliated with the Punjab School Education Board (PSEB), located in Adhnian, Hoshiarpur district, Punjab. The school is committed to providing quality education to children from all backgrounds.</p>
+          <p>Our dedicated team of trained and experienced teachers ensures that every student receives individual attention and the best possible learning environment. We follow the PSEB curriculum and regularly achieve outstanding board results.</p>
+          <ul class="info-list">
+            <li>Affiliated with Punjab School Education Board (PSEB)</li>
+            <li>Classes 6th to 10th offered</li>
+            <li>Government funded — free education for all</li>
+            <li>Mid-Day Meal scheme for students</li>
+            <li>Scholarship schemes available for eligible students</li>
+            <li>Sports, cultural & co-curricular activities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principal's message -->
+  <section style="background:#f0f4fb;">
+    <div class="container">
+      <div style="background:#fff;border-radius:12px;padding:36px;max-width:720px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center;">
+        <div style="width:80px;height:80px;border-radius:50%;background:#1a3a6b;color:#fff;font-size:2.2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">👨‍🏫</div>
+        <h3 style="color:#1a3a6b;font-size:1.3rem;">Principal's Message</h3>
+        <p style="color:#888;font-size:.85rem;margin-bottom:16px;">Head Teacher, GHS Adhnian</p>
+        <p style="color:#555;line-height:1.8;font-style:italic;">"Education is the most powerful weapon which you can use to change the world. At GHS Adhnian, we strive to empower every student with knowledge, values, and the confidence to face tomorrow's challenges. We welcome all students and parents to be part of our school family."</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div id="contact" class="page">
+  <section style="background:#f0f4fb;">
+    <div class="container">
+      <div class="section-title"><h2>Contact Us</h2><p>We'd love to hear from you</p></div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h4>📍 School Information</h4>
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div class="c-info"><strong>Address</strong><span>GHS Adhnian, Adhnian Village,<br>Hoshiarpur, Punjab – 146001</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📞</div>
+            <div class="c-info"><strong>Phone</strong><span>+91 XXXXX XXXXX</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">✉️</div>
+            <div class="c-info"><strong>Email</strong><span>ghsadhnian@gmail.com</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🕐</div>
+            <div class="c-info"><strong>School Timings</strong><span>Mon–Sat: 8:00 AM – 12:45 PM</span></div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h4>🔗 Useful Links</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+            <a href="https://www.pseb.ac.in" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;background:#f0f4fb;border-radius:7px;text-decoration:none;color:#1a3a6b;font-weight:600;font-size:.88rem;">🌐 Punjab School Education Board (PSEB)</a>
+            <a href="https://www.pseb.ac.in/page/SyllabusBooks" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;background:#f0f4fb;border-radius:7px;text-decoration:none;color:#1a3a6b;font-weight:600;font-size:.88rem;">📚 PSEB Syllabus & Books</a>
+            <a href="https://educationpunjab.gov.in" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;background:#f0f4fb;border-radius:7px;text-decoration:none;color:#1a3a6b;font-weight:600;font-size:.88rem;">🏛️ School Education Dept., Punjab</a>
+            <a href="https://punjab.gov.in" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;background:#f0f4fb;border-radius:7px;text-decoration:none;color:#1a3a6b;font-weight:600;font-size:.88rem;">🇮🇳 Punjab Government Portal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER (on all pages via JS) -->
+<footer id="main-footer">
+  <div class="footer-grid">
+    <div>
+      <h4>🏫 GHS Adhnian</h4>
+      <p>Government High School, Adhnian<br>Hoshiarpur, Punjab<br>Affiliated with PSEB</p>
+      <p style="margin-top:10px;">Providing quality education since decades, nurturing the future leaders of Punjab.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home',null)">🏠 Home</a></li>
+        <li><a href="#" onclick="showPage('admissions',null)">📋 Admissions 2026–27</a></li>
+        <li><a href="#" onclick="showPage('syllabus',null)">📚 Syllabus</a></li>
+        <li><a href="#" onclick="showPage('timetable',null)">🕐 Time Table</a></li>
+        <li><a href="#" onclick="showPage('about',null)">🏫 About School</a></li>
+        <li><a href="#" onclick="showPage('contact',null)">📞 Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Important Links</h4>
+      <ul>
+        <li><a href="https://www.pseb.ac.in" target="_blank">PSEB Official Website</a></li>
+        <li><a href="https://www.pseb.ac.in/page/SyllabusBooks" target="_blank">Download Syllabus</a></li>
+        <li><a href="https://educationpunjab.gov.in" target="_blank">Education Dept. Punjab</a></li>
+        <li><a href="https://punjab.gov.in" target="_blank">Punjab Govt. Portal</a></li>
+      </ul>
+      <div style="margin-top:16px;padding:12px;background:#0f2a50;border-radius:7px;">
+        <p style="color:#f5a623;font-weight:700;font-size:.85rem;">📢 Admission Open!</p>
+        <p style="font-size:.8rem;margin-top:4px;">Session 2026–27 admissions are now open. Apply today!</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 GHS Adhnian, Hoshiarpur, Punjab. All rights reserved. | Designed for GHS Adhnian
+  </div>
+</footer>
+
+<script>
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showTT(id, btn) {
+  document.querySelectorAll('.tt-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tt-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function submitForm() {
+  var name = document.getElementById('f_name').value.trim();
+  var dob = document.getElementById('f_dob').value;
+  var father = document.getElementById('f_father').value.trim();
+  var aadhar = document.getElementById('f_aadhar').value.trim();
+  var cls = document.getElementById('f_class').value;
+  var phone = document.getElementById('f_phone').value.trim();
+  var address = document.getElementById('f_address').value.trim();
+  var caste = document.querySelector('input[name="caste"]:checked');
+
+  if (!name||!dob||!father||!aadhar||!cls||!phone||!address||!caste) {
+    alert('⚠️ Please fill all required (*) fields before submitting.');
+    return;
+  }
+  if (aadhar.length !== 12 || isNaN(aadhar)) {
+    alert('⚠️ Please enter a valid 12-digit Aadhaar number.');
+    return;
+  }
+  if (phone.length !== 10 || isNaN(phone)) {
+    alert('⚠️ Please enter a valid 10-digit contact number.');
+    return;
+  }
+  document.getElementById('successMsg').style.display = 'block';
+  window.scrollTo({top: document.getElementById('successMsg').offsetTop - 100, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
